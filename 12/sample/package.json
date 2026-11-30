@@ -1,0 +1,7 @@
+{
+  "name": "test-demo",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js"
+  }
+}
