@@ -182,8 +182,9 @@
     courseLink('../../10/textbook/10-1.html', '10-1', '프레임워크란?', '什么是框架？'),
     courseLink('../../10/textbook/10-2.html', '10-2', 'API와 서브에이전트', 'API 与子代理'),
     courseLink('../../11/textbook/11.html', '11', '서비스 개발하기', '开发服务'),
-    courseLink('../../12/textbook/12.html', '12', '서비스 테스트하기', '测试服务'),
-    courseLink('../../13/textbook/13-1.html', '13-1', '수행평가 3 · 결과 반영과 가다듬기', '实践考核 3 · 根据结果完善作品'),
+    courseLink('../../12/textbook/12-1.html', '12-1', '서비스 테스트하기', '测试服务'),
+    courseLink('../../12/textbook/12-2.html', '12-2', '내 서비스 테스트하기', '测试自己的服务'),
+    courseLink('../../13/textbook/13-1.html', '13-1', '내 서비스 배포하기', '部署自己的服务'),
     courseLink('../../13/textbook/13-2.html', '13-2', '수행평가 3 · 실행·설명·최종 제출', '实践考核 3 · 运行、说明与最终提交'),
     '<div class="toc-part"><span class="ko">별도 자료</span><span class="zh">单独资料</span></div>',
     '<a href="../../appendix/textbook/glossary.html"><span class="n">' + langPair('부록', '附录') + '</span>' + langPair('프로그램 뒤편의 이야기', '程序背后的故事') + '</a>'

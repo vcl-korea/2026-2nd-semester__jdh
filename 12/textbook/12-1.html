@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko" class="lang-ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%3E%3Cg%20fill='none'%20stroke='%23FF5C00'%20stroke-width='12'%3E%3Cpath%20d='M48%2012%20A36%2036%200%200%201%2048%2084'/%3E%3Cpath%20d='M48%2084%20A36%2036%200%200%201%2048%2012'/%3E%3C/g%3E%3Cpath%20d='M48%200%20L48%2024%20L68%2012%20Z'%20fill='%23FF5C00'/%3E%3Cpath%20d='M48%2072%20L48%2096%20L28%2084%20Z'%20fill='%23FF5C00'/%3E%3Cpath%20d='M65%2031%20L57%2057%20L39%2039%20Z'%20fill='%231B1D21'/%3E%3Cpath%20d='M31%2065%20L39%2039%20L57%2057%20Z'%20fill='%23A7ACB3'/%3E%3C/svg%3E" />
+<title>12-1. 서비스 테스트하기 · 정보와 디지털 문해력</title>
+<meta name="description" content="정보와 디지털 문해력 교과서 12-1. 테스트란 무엇인지, 시나리오와 테스트 케이스(TC), 테스트 방법 두 가지(코드로 하는 Playwright, AI에게 브라우저를 맡기는 ego browser)를 시연으로 본다. 12-2에서 내 프로젝트로 직접 해 본다." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/textbook.css" />
+</head>
+<body class="lang-ko">
+<div id="top">
+  <button class="menu" onclick="tbToggleToc()">☰ <span class="ko">목차</span><span class="zh">目录</span></button>
+  <button id="modeBtn" onclick="tbToggleMode()" aria-pressed="false"><span class="ko">한 장씩 보기</span><span class="zh">逐页查看</span></button>
+  <button class="lng" onclick="tbToggleLang()" aria-pressed="false">中文</button>
+  <div class="brand"><em>12-1</em> <span class="lesson"><span class="ko">서비스 테스트하기</span><span class="zh">测试服务</span></span></div>
+  <div class="spacer"></div>
+  <div class="pct" id="count">1 / 1</div>
+  <button class="pbtn" onclick="window.print()"><span class="ko">인쇄</span><span class="zh">打印</span></button>
+</div>
+<div id="prog"></div>
+<nav id="toc"><div class="h"><span class="ko">이 차시 — 12-1</span><span class="zh">本课时 — 12-1</span></div><a href="#opener"><span class="n">·</span><span class="ko">차시 표지</span><span class="zh">课时首页</span></a><a href="#s0"><span class="n">·</span><span class="ko">들어가며</span><span class="zh">开始之前</span></a><a href="#s0b"><span class="n">·</span><span class="ko">이번 시간의 순서</span><span class="zh">这次课的顺序</span></a><a href="#s1"><span class="n">1</span><span class="ko">테스트란</span><span class="zh">什么是测试</span></a><a href="#s1b"><span class="n">1</span><span class="ko">테스트 방법의 변천</span><span class="zh">测试方法的变化</span></a><a href="#s2"><span class="n">2</span><span class="ko">시연의 출발점</span><span class="zh">演示的起点</span></a><a href="#s2c"><span class="n">2</span><span class="ko">AI에게 시나리오 요청</span><span class="zh">请 AI 做场景</span></a><a href="#s2b"><span class="n">2</span><span class="ko">TC는 사용자 흐름에서</span><span class="zh">TC 来自用户流程</span></a><a href="#s3"><span class="n">3</span><span class="ko">방법 1 · Playwright</span><span class="zh">方法 1 · Playwright</span></a><a href="#s3c"><span class="n">3</span><span class="ko">방법 1 · 코드 읽기</span><span class="zh">方法 1 · 读代码</span></a><a href="#s3b"><span class="n">3</span><span class="ko">방법 1 · 실행 결과</span><span class="zh">方法 1 · 运行结果</span></a><a href="#s3d"><span class="n">3</span><span class="ko">방법 1 · 보고서</span><span class="zh">方法 1 · 报告</span></a><a href="#s4a"><span class="n">4</span><span class="ko">AI 브라우저</span><span class="zh">AI 浏览器</span></a><a href="#s4"><span class="n">4</span><span class="ko">방법 2 · ego browser</span><span class="zh">方法 2 · ego browser</span></a><a href="#s4b"><span class="n">4</span><span class="ko">두 방법 비교</span><span class="zh">两种方法比较</span></a><a href="#s5"><span class="n">5</span><span class="ko">정리</span><span class="zh">整理</span></a><div class="h"><span class="ko">전체 차시</span><span class="zh">全部课时</span></div><a href="../../index.html"><span class="n"><span class="ko">표지</span><span class="zh">首页</span></span><span class="ko">전체 목차</span><span class="zh">全部目录</span></a></nav><div id="scrim" onclick="tbToggleToc(false)"></div>
+<main>
+<section class="page opener" id="opener"><div class="onum"><span class="ko">12회 · 첫째 차시</span><span class="zh">第 12 次课 · 第 1 课时</span></div>
+<h1><span class="ko">서비스<br/>테스트하기</span><span class="zh">测试<br/>服务</span></h1>
+<div class="osub"><span class="ko">테스트가 무엇인지, 시나리오와 TC가 무엇인지 알아보고 테스트 방법 두 가지를 시연으로 봅니다.<br/>12-2에서 그 가운데 Playwright를 내 프로젝트로 직접 해 봅니다.</span><span class="zh">了解什么是测试、什么是场景和 TC，再通过演示看两种测试方法。<br/>在 12-2 里，用自己的项目亲手试其中的 Playwright。</span></div>
+<div class="abar"></div>
+<div class="ometa"><span class="ko"><b>이전 차시</b> · 11. 서비스 개발하기<br/><b>다음 차시</b> · 12-2. 내 서비스 테스트하기<br/><b>오늘 여는 폴더</b> · 없음(시연을 봅니다)<br/><b>오늘 남기는 것</b> · 없음(12-2에서 내 TC와 테스트를 만듭니다)</span><span class="zh"><b>上一课时</b> · 11. 开发服务<br/><b>下一课时</b> · 12-2. 测试自己的服务<br/><b>今天打开的文件夹</b> · 没有（看演示）<br/><b>今天留下的</b> · 没有（在 12-2 里做自己的 TC 和测试）</span></div></section>
+
+<section class="page" id="s0">
+<div class="kick"><span class="ko">들어가며</span><span class="zh">开始之前</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">아무도 마우스를 잡지 않았는데 버튼이 눌린다</span><span class="zh">没有人握鼠标，按钮却被点了</span></h2>
+<p class="lead"><span class="ko">11회까지 여러분은 기능을 하나 만들 때마다 화면에서 한 번씩 눌러 보았습니다. 그런데 만든 사람이 한 번 눌러 보니 되는 것과, 처음 온 사람이 설명 없이 끝까지 쓸 수 있는 것은 다릅니다. 이번 시간에는 그 차이를 확인하는 방법인 <b>테스트</b>를 봅니다. 아래 그림처럼 요즘은 사람 대신 프로그램이나 AI가 화면을 눌러 보며 확인하기도 합니다.</span><span class="zh">到第 11 次课为止，大家每做一个功能，就在画面上按一次试试。可是做的人按一次能用，和第一次来的人不看说明也能从头用到尾，是两回事。这次课来看确认这个差别的方法，也就是<b>测试</b>。像下图这样，现在也有不靠人、而是让程序或 AI 去点画面来确认的。</span></p>
+<!-- ═══════════════════════════════════════════════════════════════════════
+     [이미지 생성 요청] 12-01-clicks-by-itself
+     · 영역   : 12 「들어가며」 · 오프닝 figure (교과서 2쪽 · PPT 2장 같은 파일)
+     · 규격   : 가로 16:9 · ② 개념 삽화 · Codex 이미지 생성(사실적 삽화) · assets/img/12-01-clicks-by-itself.png
+     ───────────────────────────────────────────────────────────────────────
+
+     ── 맥락 (모델에게 그대로 넘겨도 된다) ────────────────────────────
+     장대현중고등학교 「정보와 디지털 문해력」 12회 「서비스 테스트하기」 교과서 첫 쪽 그림이다. 학생은 중3~고2 초보자다.
+     11회까지 자기 웹 서비스를 만들었고, 12회에는 테스트를 배운다. 예전에는 사람이 직접 눌러 보던 테스트를
+     이제는 코드나 AI가 브라우저를 대신 눌러 준다. 첫 10분에 시선을 잡는 장면 — 「아무도 마우스를 잡지 않았는데 화면이 저절로 눌린다」.
+     (2026-11-30 선생님: 「테스트의 변천이 이전에는 코드를 짜서 하던 playwright를 먼저 보여주고, 요즘은 ai에게 조작권한을 주는걸 보여주려고 해」)
+
+     ── 그릴 것 ────────────────────────────────────────────────────
+     교실 책상 앞에 앉은 고등학생 한 명(뒷모습 또는 옆모습, 얼굴은 자세히 그리지 않는다)이 노트북 화면을 보며 놀라 두 손을 들고 있다.
+     · 책상 위 마우스는 손에서 떨어져 그대로 놓여 있다(아무도 잡지 않음).
+     · 노트북 화면에는 단순한 할 일 목록 웹 페이지(입력칸 하나, 주황 버튼 하나, 목록 몇 줄 — 글자는 흐린 회색 막대로만).
+     · 화면 속 마우스 포인터가 주황 버튼을 누르고 있고, 누른 자리에서 작은 빛 번짐이 퍼진다.
+     · 밝은 교실, 따뜻한 오후 빛.
+
+     ── 지킬 것 ──────────────────────────────────────────────────────
+     · 사실적인 삽화(사진에 가까운 디지털 일러스트). 참고 그림(-i)과 같은 결.
+     · 로봇 · 유령 손 · 사람 손이 화면 속에 나오지 않는다. 저절로 눌리는 것은 화면 속 포인터 하나뿐.
+     · 사람은 한 명. 노트북 한 대. 마우스 한 개.
+     · no text, no letters, no numbers, no labels, no watermark, no logos.
+     · 가로 16:9.
+
+     ── 받은 뒤 확인 ────────────────────────────────────────────────
+     ① 마우스가 손에서 떨어져 있다 ② 화면 속 포인터가 버튼을 누른다 ③ 글자 · 로고 없음 ④ 사람 · 노트북 · 마우스가 하나씩
+     ═══════════════════════════════════════════════════════════════════════
+-->
+<figure class="fig"><img class="figimg" src="../../assets/img/12-01-clicks-by-itself.png" alt="교실 책상의 학생이 손을 든 채 놀라 노트북을 본다. 마우스는 책상 위에 그대로 있는데 화면 속 포인터가 주황 버튼을 누르고 있다." data-id="12-01-clicks-by-itself" data-spec="가로 16:9 · ② 개념 삽화 · Codex 이미지 생성 · 아무도 마우스를 잡지 않았는데 화면이 저절로 눌린다" onerror="window.imgPlaceholder&amp;&amp;imgPlaceholder(this)"><figcaption><span class="ko">그림 12-1. 아무도 마우스를 잡지 않았는데 버튼이 눌립니다. 이 책에서 볼 테스트 방법 두 가지가 이렇게 움직입니다.</span><span class="zh">图 12-1. 没有人握鼠标，按钮却被点了。这本书里要看的两种测试方法就是这样动起来的。</span></figcaption></figure>
+</section>
+
+<section class="page" id="s0b">
+<div class="kick"><span class="ko">들어가며</span><span class="zh">开始之前</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">테스트를 먼저 보고, 남은 시간은 개발한다</span><span class="zh">先看测试，剩下的时间开发</span></h2>
+<p class="lead"><span class="ko">12회는 두 차시로 나뉩니다. 이 12-1에서는 테스트가 무엇이고 어떻게 하는지를 봅니다. 여러분이 따라 할 단계는 없고, 시연 프로젝트로 두 가지 방법이 실제로 돌아가는 모습을 봅니다. 12-2에서는 시연에서 본 요청을 내 프로젝트에 맞게 보내 직접 테스트합니다.</span><span class="zh">第 12 次课分成两个课时。在这个 12-1 里看什么是测试、怎么测试。没有需要大家跟着做的步骤，而是用演示项目看两种方法实际跑起来的样子。在 12-2 里，把演示里看到的请求改成适合自己项目的样子发出去，亲手测试。</span></p>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:12%"><span class="ko">절</span><span class="zh">节</span></th><th style="width:88%"><span class="ko">무엇을 보나</span><span class="zh">看什么</span></th></tr></thead><tbody><tr><td><span class="ko">1</span><span class="zh">1</span></td><td><span class="ko">테스트란 무엇이고, 테스트하는 방법이 어떻게 바뀌어 왔나</span><span class="zh">什么是测试，测试的方法是怎么变过来的</span></td></tr><tr><td><span class="ko">2</span><span class="zh">2</span></td><td><span class="ko">시나리오와 TC: 사용자 흐름에서 AI에게 테스트 시나리오를 만들게 하고, 내가 적은 흐름과 이어지는 곳을 본다</span><span class="zh">场景和 TC：从用户流程让 AI 做测试场景，再看和自己写的流程连在哪里</span></td></tr><tr><td><span class="ko">3</span><span class="zh">3</span></td><td><span class="ko">방법 1 · 코드로 하는 테스트(Playwright)</span><span class="zh">方法 1 · 用代码测试（Playwright）</span></td></tr><tr><td><span class="ko">4</span><span class="zh">4</span></td><td><span class="ko">방법 2 · AI가 쓰는 브라우저와 AI에게 맡기는 테스트(ego browser)</span><span class="zh">方法 2 · 给 AI 用的浏览器和交给 AI 的测试（ego browser）</span></td></tr><tr><td><span class="ko">12-2</span><span class="zh">12-2</span></td><td><span class="ko">내 프로젝트에서 요청 1 · 2를 보내 직접 테스트하고, 남은 시간은 개발한다</span><span class="zh">在自己的项目里发请求 1 · 2 亲手测试，剩下的时间开发</span></td></tr></tbody></table></div>
+<p><span class="ko">시연 프로젝트는 아래에서 받을 수 있습니다. 수업 중에는 받지 않아도 됩니다. 나중에 시연 순서를 직접 따라 해 보고 싶을 때, 안에 든 <code>README.md</code>를 먼저 읽습니다.</span><span class="zh">演示项目可以从下面下载。上课时不用下载。以后想亲手照着演示顺序做一遍时，先读里面的 <code>README.md</code>。</span></p>
+<div class="folder-download-row"><a class="download-cta" href="../../downloads/12_student_files.zip" download><span class="download-icon" aria-hidden="true">↓</span><span><b class="ko">시연 프로젝트 받기</b><b class="zh">下载演示项目</b><small>12_student_files.zip</small></span></a><div class="download-note"><span class="ko">할 일 정리 서비스 · 사용자 흐름 · 시연 요청문 세 개</span><span class="zh">待办整理服务 · 用户流程 · 三个演示请求</span></div></div>
+</section>
+
+<section class="page" id="s1">
+<div class="kick"><span class="ko">1. 테스트란</span><span class="zh">1. 什么是测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">테스트는 예상한 대로 되는지 확인하는 일이다</span><span class="zh">测试就是确认是否和预想的一样</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">기록이 저장되는 것을 한 번 보았다고 해서, 처음 온 사람이 어디를 눌러야 할지 아는 것은 아닙니다. 빈칸으로 버튼을 눌렀을 때 안내가 나오는지, 새로고침해도 기록이 남는지도 따로 확인해야 압니다. 이렇게 <b>무엇이 보여야 하는지 먼저 정해 두고, 실제로 해 본 결과와 비교하는 일</b>이 테스트입니다.</span><span class="zh">看到过一次记录被保存，不代表第一次来的人知道该按哪里。空着输入框按按钮时会不会出现提示、刷新后记录还在不在，也要另外确认才知道。像这样<b>先定好应该看到什么，再和实际做出的结果比较</b>，就是测试。</span></p>
+<div class="term"><div class="term-h"><span class="ko"><span class="w">테스트</span><span class="en">Testing</span></span><span class="zh"><span class="w">测试</span><span class="en">Testing</span></span></div><dl><dt><span class="ko">현상</span><span class="zh">现象</span></dt><dd><span class="ko">만든 사람은 잘 된다고 생각했는데, 친구가 빈칸으로 「추가」를 누르자 목록에 빈 줄이 생겼다.</span><span class="zh">做的人以为能用，可朋友空着输入框点了“<b class="keep-ko">추가</b>”（添加），列表里就多了一个空行。</span></dd><dt><span class="ko">쉬운 설명</span><span class="zh">简单说明</span></dt><dd><span class="ko">가게 문을 열기 전날, 가족을 손님처럼 앉혀 주문부터 계산까지 해 보게 하는 것이다. 다만 테스트는 무엇을 볼지 미리 적어 둔다는 점이 다르다.</span><span class="zh">就像开店前一天，让家人像客人一样坐下，从点餐到结账试一遍。不同的是，测试会事先写好要看什么。</span></dd><dt><span class="ko">정확한 정의</span><span class="zh">准确定义</span></dt><dd class="def"><span class="ko">시작 상태와 행동을 정하고 예상 결과를 먼저 적은 뒤, 실제 결과와 비교해 통과 · 실패를 가리는 일</span><span class="zh">定好开始状态和操作，先写下预期结果，再和实际结果比较，分出通过 · 失败</span></dd><dt><span class="ko">경계</span><span class="zh">界限</span></dt><dd><span class="ko">만든 사람이 한 번 눌러 본 것은 테스트가 아니다. 무엇이 보여야 하는지 먼저 적지 않았기 때문이다.</span><span class="zh">做的人按一次试试不算测试，因为没有先写下应该看到什么。</span></dd><dt><span class="ko">문장 속 사용</span><span class="zh">用在句子里</span></dt><dd><span class="ko">「추가 버튼을 테스트해 보니, 빈칸일 때 안내가 나오지 않아 실패였다.」</span><span class="zh">“<b class="keep-ko">추가</b>（添加）按钮测试了一下，空着时没有出现提示，所以是失败。”</span></dd></dl></div>
+<div class="note"><div class="nt"><span class="ko">예상은 해 보기 전에 적는다</span><span class="zh">预期要在做之前写</span></div><p><span class="ko">해 본 뒤에 예상을 적으면 화면에 나온 것을 그대로 옮겨 쓰게 되고, 모든 줄이 「통과」가 됩니다. 실패한 줄은 지우지 않습니다. 무엇을 고쳐야 하는지 알려 주는 결과이기 때문입니다.</span><span class="zh">做完再写预期，就会把画面上出现的照抄下来，每一行都变成“通过”。失败的行不要删掉，因为它是告诉你该改什么的结果。</span></p></div>
+</section>
+
+<section class="page" id="s1b">
+<div class="kick"><span class="ko">1. 테스트란</span><span class="zh">1. 什么是测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">테스트하는 방법은 손에서 코드로, 코드에서 AI로 바뀌어 왔다</span><span class="zh">测试的方法从手到代码，又从代码到 AI</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">처음에는 사람이 직접 화면을 눌러 보며 테스트했습니다. 서비스가 커지자 같은 확인을 매번 손으로 하기 어려워졌고, 사람이 할 일을 <b>코드로 적어 두고 프로그램이 브라우저를 누르게</b> 했습니다. 요즘은 한 걸음 더 나아가 <b>AI에게 브라우저를 조작할 권한을 주고 말로 시키는</b> 방법도 씁니다. 2절에서 TC를 만든 뒤, 3 · 4절에서 뒤의 두 가지를 같은 TC로 차례로 봅니다.</span><span class="zh">一开始是人亲手点画面来测试。服务变大以后，每次都用手做同样的确认变得很难，于是把人要做的事<b>用代码写下来，让程序去点浏览器</b>。现在更进一步，也会用<b>把操作浏览器的权限交给 AI、用话来吩咐</b>的方法。第 2 节做好 TC 后，第 3 · 4 节用同一组 TC 依次看后两种。</span></p>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:34%"><span class="ko">방법</span><span class="zh">方法</span></th><th style="width:22%"><span class="ko">누가 화면을 누르나</span><span class="zh">谁来点画面</span></th><th style="width:44%"><span class="ko">어떻게 시키나</span><span class="zh">怎么吩咐</span></th></tr></thead><tbody><tr><td><span class="ko">손으로 하는 테스트</span><span class="zh">手动测试</span></td><td><span class="ko">사람</span><span class="zh">人</span></td><td><span class="ko">TC를 보고 직접 누른다</span><span class="zh">看着 TC 亲手点</span></td></tr><tr><td><span class="ko">방법 1 · 코드로(Playwright)</span><span class="zh">方法 1 · 用代码（Playwright）</span></td><td><span class="ko">프로그램</span><span class="zh">程序</span></td><td><span class="ko">테스트 코드에 적은 순서대로</span><span class="zh">按测试代码里写的顺序</span></td></tr><tr><td><span class="ko">방법 2 · AI에게(ego browser)</span><span class="zh">方法 2 · 交给 AI（ego browser）</span></td><td><span class="ko">AI</span><span class="zh">AI</span></td><td><span class="ko">말로 요청하면 AI가 화면을 보고 판단한다</span><span class="zh">用话请求，AI 看着画面自己判断</span></td></tr></tbody></table></div>
+<p><span class="ko">세 방법은 모두 같은 곳에서 시작합니다. <b>무엇을 확인할지 적은 TC</b>입니다. 코드로 하든 AI에게 맡기든, 무엇이 보여야 하는지는 사람이 먼저 정해 주어야 합니다. 그래서 다음 쪽에서 TC가 무엇인지부터 봅니다.</span><span class="zh">三种方法都从同一个地方开始，就是<b>写好要确认什么的 TC</b>。不管用代码还是交给 AI，应该看到什么都要由人先定好。所以下一页先看什么是 TC。</span></p>
+</section>
+
+<section class="page" id="s2">
+<div class="kick"><span class="ko">2. 시나리오와 TC</span><span class="zh">2. 场景和 TC</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">시연은 사용자 흐름이 적힌 상태에서 시작한다</span><span class="zh">演示从已经写好用户流程的状态开始</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">시연 프로젝트 「할 일 정리」에는 처음에 서비스와 사용자 흐름 문서(<code>docs/user_flow.md</code>)만 들어 있습니다. 테스트 코드도, 무엇을 확인할지 적은 목록도 아직 없습니다. 사용자 흐름은 사용자가 무엇을 보고, 무엇을 하고, 서비스가 어떻게 반응하는지를 단계로 적은 것입니다. 테스트는 여기서 출발합니다.</span><span class="zh">演示项目“待办整理”一开始只有服务和用户流程文档（<code>docs/user_flow.md</code>）。还没有测试代码，也没有写明要确认什么的清单。用户流程是把用户看到什么、做什么、服务怎么回应，一步步写下来的东西。测试就从这里出发。</span></p>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:14%"><span class="ko">흐름</span><span class="zh">流程</span></th><th style="width:38%"><span class="ko">하는 행동</span><span class="zh">做的动作</span></th><th style="width:48%"><span class="ko">서비스의 반응</span><span class="zh">服务的回应</span></th></tr></thead><tbody><tr><td><span class="ko">대표 1</span><span class="zh">代表 1</span></td><td><span class="ko">첫 화면을 본다</span><span class="zh">看首页</span></td><td><span class="ko">「아직 할 일이 없어요. 할 일을 적어 보세요.」 안내가 보인다</span><span class="zh">出现“<b class="keep-ko">아직 할 일이 없어요. 할 일을 적어 보세요.</b>”（还没有待办，写下待办吧）提示</span></td></tr><tr><td><span class="ko">대표 2</span><span class="zh">代表 2</span></td><td><span class="ko">「수학 숙제」를 쓰고 「추가」를 누른다</span><span class="zh">写“<b class="keep-ko">수학 숙제</b>”（数学作业）再点“<b class="keep-ko">추가</b>”（添加）</span></td><td><span class="ko">목록 맨 위에 「수학 숙제」가 생기고 입력칸이 비워진다</span><span class="zh">列表最上面出现“<b class="keep-ko">수학 숙제</b>”，输入框清空</span></td></tr><tr><td><span class="ko">대표 3</span><span class="zh">代表 3</span></td><td><span class="ko">새로고침한다</span><span class="zh">刷新</span></td><td><span class="ko">「수학 숙제」가 그대로 보인다</span><span class="zh">“<b class="keep-ko">수학 숙제</b>”还在</span></td></tr><tr><td><span class="ko">예외</span><span class="zh">例外</span></td><td><span class="ko">입력칸을 비운 채 「추가」를 누른다</span><span class="zh">空着输入框点“<b class="keep-ko">추가</b>”</span></td><td><span class="ko">「할 일을 적어 주세요」가 나오고, 다시 쓰고 누르면 목록에 생긴다</span><span class="zh">出现“<b class="keep-ko">할 일을 적어 주세요</b>”（请写下待办），再写好点一次就出现在列表里</span></td></tr></tbody></table></div>
+<p><span class="ko">여기서 두 낱말을 정해 둡니다. <b>시나리오</b>는 「처음 온 사람이 할 일을 하나 적어 본다」처럼 사용자가 서비스를 쓰는 이야기 하나입니다. <b>TC</b>(Test Case, 테스트 케이스)는 그 이야기에서 확인할 것을 한 줄로 적은 것이고, 한 줄에는 시작 상태 · 행동 · 예상 결과가 들어갑니다.</span><span class="zh">这里先定好两个词。<b>场景</b>是像“第一次来的人写下一件待办事项”这样，用户使用服务的一个故事。<b>TC</b>（Test Case，测试用例）是把这个故事里要确认的东西写成一行，一行里有开始状态 · 操作 · 预期结果。</span></p>
+</section>
+
+<section class="page" id="s2c">
+<div class="kick"><span class="ko">2. 시나리오와 TC</span><span class="zh">2. 场景和 TC</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">AI에게 사용자 흐름을 읽혀 테스트 시나리오를 만든다</span><span class="zh">让 AI 读用户流程，做出测试场景</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">시연의 첫 요청은 사용자 흐름을 읽고 테스트 시나리오를 만들어 달라는 것입니다. 요청에는 읽을 파일, 결과를 둘 파일, 예상 결과를 적는 방법, 하지 말 것을 모두 넣었습니다. 특히 버튼과 칸 이름을 코드에 실제로 있는 것만 쓰게 해야, 뒤에서 이 TC를 그대로 실행할 수 있습니다.</span><span class="zh">演示的第一个请求，是让它读用户流程、做出测试场景。请求里写全了要读的文件、放结果的文件、预期结果的写法和不要做的事。特别是要让它只写代码里真的有的按钮和输入框名字，后面才能照着这些 TC 直接运行。</span></p>
+<div class="code"><div class="chd"><span class="fn"><span class="ko">요청 1 · 테스트 시나리오 만들기</span><span class="zh">请求 1 · 做测试场景</span></span><button class="cp" onclick="copyCode(this)"><span class="ko">복사</span><span class="zh">复制</span></button></div><pre class="ko blk">docs/user_flow.md를 읽고, 이 서비스의 테스트 시나리오를 docs/test_cases.md에 만들어 줘.
+- 대표 흐름과 예외 흐름에서 시나리오를 나누고, 시나리오마다 확인할 것을 TC 한 줄씩으로 적어 줘.
+- TC마다 번호(TC-01 …) · 시나리오 · 시작 상태 · 행동 · 예상 결과를 표로 적어 줘.
+- 예상 결과는 「잘 된다」가 아니라 화면에 보일 글자로 적어 줘.
+- 버튼과 칸 이름은 public 폴더의 코드에 실제로 있는 것만 써 줘.
+이 파일 하나만 만들고, 코드는 고치지 마.</pre><pre class="zh blk">请读 docs/user_flow.md，把这个服务的测试场景做在 docs/test_cases.md 里。
+- 从代表流程和例外流程里分出场景，每个场景要确认的东西各写成一行 TC。
+- 每个 TC 用表格写编号（TC-01 …）· 场景 · 开始状态 · 操作 · 预期结果。
+- 预期结果不要写“能用”，要写成画面上会出现的文字。
+- 按钮和输入框的名字，只写 public 文件夹的代码里真的有的。
+只做这一个文件，不要改代码。</pre></div>
+<p><span class="ko">Codex는 대표 흐름에서 TC 셋, 예외 흐름에서 TC 둘을 만들었습니다(2026-12-01 시험). 아래는 그 요약입니다. 요청할 때마다 TC 수와 문장은 조금씩 다를 수 있으므로, 받은 표는 사람이 읽고 사용자 흐름과 맞는지 확인합니다.</span><span class="zh">Codex 从代表流程做了三个 TC，从例外流程做了两个 TC（2026-12-01 测试）。下面是摘要。每次请求，TC 的数量和句子都可能有点不一样，所以拿到的表要由人读一遍，确认和用户流程对得上。</span></p>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:12%"><span class="ko">번호</span><span class="zh">编号</span></th><th style="width:28%"><span class="ko">시나리오</span><span class="zh">场景</span></th><th style="width:60%"><span class="ko">예상 결과(줄임)</span><span class="zh">预期结果（摘要）</span></th></tr></thead><tbody><tr><td><span class="ko">TC-01</span><span class="zh">TC-01</span></td><td><span class="ko">빈 목록으로 시작</span><span class="zh">从空列表开始</span></td><td><span class="ko">제목 · 입력칸 · 「추가」 버튼 · 「아직 할 일이 없어요 …」가 보인다</span><span class="zh">看到标题 · 输入框 · “<b class="keep-ko">추가</b>”按钮 · “<b class="keep-ko">아직 할 일이 없어요 …</b>”</span></td></tr><tr><td><span class="ko">TC-02</span><span class="zh">TC-02</span></td><td><span class="ko">할 일 추가</span><span class="zh">添加待办</span></td><td><span class="ko">목록 맨 위에 「수학 숙제」, 입력칸이 비고 안내가 사라진다</span><span class="zh">列表最上面出现“<b class="keep-ko">수학 숙제</b>”，输入框清空，提示消失</span></td></tr><tr><td><span class="ko">TC-03</span><span class="zh">TC-03</span></td><td><span class="ko">새로고침 후 목록 유지</span><span class="zh">刷新后列表保留</span></td><td><span class="ko">「수학 숙제」가 그대로 보인다</span><span class="zh">“<b class="keep-ko">수학 숙제</b>”还在</span></td></tr><tr><td><span class="ko">TC-04</span><span class="zh">TC-04</span></td><td><span class="ko">빈 입력 제출</span><span class="zh">空着提交</span></td><td><span class="ko">「할 일을 적어 주세요」가 보이고 목록에 아무것도 생기지 않는다</span><span class="zh">出现“<b class="keep-ko">할 일을 적어 주세요</b>”，列表里什么也没多</span></td></tr><tr><td><span class="ko">TC-05</span><span class="zh">TC-05</span></td><td><span class="ko">빈 입력 안내 후 다시 추가</span><span class="zh">提示后重新添加</span></td><td><span class="ko">「수학 숙제」가 목록에 생기고 안내가 사라진다</span><span class="zh">“<b class="keep-ko">수학 숙제</b>”出现在列表里，提示消失</span></td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="s2b">
+<div class="kick"><span class="ko">2. 시나리오와 TC</span><span class="zh">2. 场景和 TC</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">TC는 여러분이 이미 적어 둔 사용자 흐름에서 나온다</span><span class="zh">TC 来自大家已经写好的用户流程</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">시연 프로젝트에서 TC가 사용자 흐름에서 나왔듯이, 여러분의 서비스도 마찬가지입니다. 여러분은 6회에 PRD 3항 「대표 사용 흐름」을 적었고, 9회에는 그 순서를 따라 개발 계획서 2항 「대표 흐름」을 단계로 나눴습니다. 단계마다 「보는 것 · 하는 행동 · 서비스의 반응 · 저장되는 기록」을 적었지요. <b>그 한 단계가 곧 TC 한 줄입니다.</b></span><span class="zh">就像演示项目的 TC 是从用户流程里来的，大家的服务也一样。大家在第 6 次课写了 PRD 第 3 项“<b class="keep-ko">대표 사용 흐름</b>”（代表使用流程），第 9 次课又照着这个顺序，把开发计划书第 2 项“<b class="keep-ko">대표 흐름</b>”（代表流程）分成了几步。每一步都写了“<b class="keep-ko">보는 것 · 하는 행동 · 서비스의 반응 · 저장되는 기록</b>”（看到的 · 做的动作 · 服务的回应 · 保存的记录）。<b>那一步就是一行 TC。</b></span></p>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:48%"><span class="ko">계획서에 적은 것</span><span class="zh">计划书里写的</span></th><th style="width:52%"><span class="ko">TC의 칸</span><span class="zh">TC 的栏</span></th></tr></thead><tbody><tr><td><span class="ko">2항 대표 흐름 · 보는 것</span><span class="zh">第 2 项代表流程 · 看到的</span></td><td><span class="ko">시작 상태</span><span class="zh">开始状态</span></td></tr><tr><td><span class="ko">2항 대표 흐름 · 하는 행동</span><span class="zh">第 2 项代表流程 · 做的动作</span></td><td><span class="ko">행동</span><span class="zh">操作</span></td></tr><tr><td><span class="ko">2항 대표 흐름 · 서비스의 반응</span><span class="zh">第 2 项代表流程 · 服务的回应</span></td><td><span class="ko">예상 결과</span><span class="zh">预期结果</span></td></tr><tr><td><span class="ko">2항 대표 흐름 · 저장되는 기록</span><span class="zh">第 2 项代表流程 · 保存的记录</span></td><td><span class="ko">새로고침해도 남는지 보는 TC(시연의 TC-03)</span><span class="zh">看刷新后是否还在的 TC（演示里的 TC-03）</span></td></tr><tr><td><span class="ko">4항 예외 흐름</span><span class="zh">第 4 项例外流程</span></td><td><span class="ko">잘못 입력한 뒤 다시 하는 TC(시연의 TC-04 · TC-05)</span><span class="zh">输错后重来的 TC（演示里的 TC-04 · TC-05）</span></td></tr></tbody></table></div>
+<p><span class="ko">계획서 5항 「개발 순서」에도 이미 「12회: 흐름대로 시험하고 고친다」가 들어 있습니다. 6회의 PRD에서 9회의 계획서로, 10 · 11회의 개발에서 이번 시간의 테스트로 모두 한 흐름이 이어져 온 것입니다. 그래서 테스트는 새로 생긴 일이 아니라, <b>처음에 적어 둔 흐름대로 정말 되는지 확인하는 일</b>입니다.</span><span class="zh">计划书第 5 项“<b class="keep-ko">개발 순서</b>”（开发顺序）里也早就写着“<b class="keep-ko">12회: 흐름대로 시험하고 고친다</b>”（第 12 次课：照流程测试并修改）。从第 6 次课的 PRD 到第 9 次课的计划书，从第 10 · 11 次课的开发到这次课的测试，一直是同一条流程连下来的。所以测试不是新冒出来的事，而是<b>确认是否真的照一开始写好的流程运行</b>。</span></p>
+</section>
+
+<section class="page" id="s3">
+<div class="kick"><span class="ko">3. 방법 1 · 코드로 테스트</span><span class="zh">3. 方法 1 · 用代码测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">TC를 코드로 적어 두면 Playwright가 브라우저를 누른다</span><span class="zh">把 TC 写成代码，Playwright 就会去点浏览器</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko"><b>Playwright</b>(플레이라이트)는 Microsoft가 만든 무료 테스트 도구입니다. 사람이 하던 「주소 열기 → 칸에 쓰기 → 버튼 누르기 → 화면 확인」을 <b>테스트 코드</b>로 적어 두면, 프로그램이 브라우저를 열고 그대로 누른 뒤 예상 결과가 화면에 있는지 확인합니다. 시연의 두 번째 요청은 방금 만든 TC를 Playwright 테스트 코드로 바꿔 실행하는 것입니다.</span><span class="zh"><b>Playwright</b> 是 Microsoft 做的免费测试工具。把人做的“打开地址 → 在输入框里写 → 点按钮 → 确认画面”写成<b>测试代码</b>，程序就会打开浏览器照着点，再确认预期结果有没有出现在画面上。演示的第二个请求，是把刚做好的 TC 变成 Playwright 测试代码并运行。</span></p>
+<div class="code"><div class="chd"><span class="fn"><span class="ko">요청 2 · Playwright로 테스트하기</span><span class="zh">请求 2 · 用 Playwright 测试</span></span><button class="cp" onclick="copyCode(this)"><span class="ko">복사</span><span class="zh">复制</span></button></div><pre class="ko blk">docs/test_cases.md의 TC를 Playwright 테스트 코드로 만들어서 실행해 줘.
+- Playwright는 이 폴더에 설치하고, 테스트는 tests 폴더에 TC 하나를 test 하나로 써 줘.
+- 브라우저 창이 보이게(headless: false) 실행하고, 브라우저는 이 PC에 있는 것을 써 줘.
+- 무엇을 누르는지 눈으로 따라갈 수 있게, 동작마다 1초씩 쉬면서 천천히 실행해 줘.
+- 샌드박스 안에서는 브라우저가 열리지 않으니, 테스트 실행은 샌드박스 밖에서 하도록 승인을 요청해 줘.
+- 실행 결과(통과 · 실패)를 TC마다 알려 줘.
+- HTML 보고서도 만들어 줘. 보고서는 저절로 열지 말고, 여는 명령만 알려 줘.
+서비스 코드는 고치지 마.</pre><pre class="zh blk">把 docs/test_cases.md 里的 TC 做成 Playwright 测试代码并运行。
+- Playwright 装在这个文件夹里，测试写在 tests 文件夹里，一个 TC 写成一个 test。
+- 运行时让浏览器窗口看得见（headless: false），浏览器用这台电脑上已有的。
+- 为了能用眼睛跟上点了什么，每个动作停 1 秒，慢慢运行。
+- 在沙盒里浏览器打不开，所以运行测试时请请求批准在沙盒外运行。
+- 每个 TC 告诉我运行结果（通过 · 失败）。
+- 也生成 HTML 报告。报告不要自动打开，只告诉我打开它的命令。
+不要改服务的代码。</pre></div>
+<p><span class="ko"><b>headless</b>(헤드리스)는 「머리 없이」, 곧 브라우저 창을 띄우지 않고 뒤에서만 돌리는 방식입니다. 빨리 돌릴 때는 이렇게 하지만, 이번에는 무엇을 누르는지 눈으로 보려고 <code>headless: false</code>로 창을 띄웁니다. 그래도 그대로 두면 TC 다섯 개가 2초 안에 끝나 버려 눈으로 따라갈 수 없습니다. 그래서 동작마다 1초씩 쉬게 했습니다. Playwright에서는 이것을 <code>slowMo</code>(천천히)라고 부릅니다. 브라우저를 여는 실행은 샌드박스 밖에서만 되므로, 서비스를 켤 때처럼 승인 카드가 뜹니다.</span><span class="zh"><b>headless</b> 的意思是“没有头”，也就是不打开浏览器窗口、只在后台运行的方式。想快点跑时会这样做，但这次为了亲眼看到点了什么，用 <code>headless: false</code> 打开窗口。不过就这样跑的话，五个 TC 不到 2 秒就跑完了，眼睛跟不上。所以让每个动作停 1 秒。Playwright 里把这个叫作 <code>slowMo</code>（慢动作）。打开浏览器的运行只能在沙盒外进行，所以和启动服务时一样，会出现批准卡片。</span></p>
+</section>
+
+<section class="page" id="s3c">
+<div class="kick"><span class="ko">3. 방법 1 · 코드로 테스트</span><span class="zh">3. 方法 1 · 用代码测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">테스트 코드는 TC 한 줄을 그대로 옮긴 것이다</span><span class="zh">测试代码就是把一行 TC 照搬过去</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">테스트 코드는 낯설어 보이지만, 하는 일은 TC 표의 한 줄과 같습니다. Codex는 TC 다섯 개를 <code>tests/todo.spec.js</code>에 test 다섯 개로 옮겼습니다. 파일 맨 위의 <code>beforeEach</code>가 test마다 먼저 빈 목록(<code>/?reset=1</code>)을 엽니다. 아래는 TC-02 부분입니다. <code>homework</code>는 「수학 숙제」, <code>emptyMessage</code>는 빈 목록 안내 문장입니다. 문법은 외우지 않고, 줄마다 TC의 어느 칸을 옮긴 것인지만 봅니다.</span><span class="zh">测试代码看起来陌生，做的事却和 TC 表里的一行一样。Codex 把五个 TC 搬进了 <code>tests/todo.spec.js</code>，写成五个 test。文件最上面的 <code>beforeEach</code> 会在每个 test 之前先打开空列表（<code>/?reset=1</code>）。下面是 TC-02 的部分。<code>homework</code> 是“<b class="keep-ko">수학 숙제</b>”，<code>emptyMessage</code> 是空列表的提示句。语法不用背，只看每行搬的是 TC 的哪一栏。</span></p>
+<div class="code"><div class="chd"><span class="fn"><span class="ko">tests/todo.spec.js 가운데 TC-02</span><span class="zh">tests/todo.spec.js 中的 TC-02</span></span></div><pre class="ko blk">test('TC-02 할 일 추가', async ({ page }) =&gt; {
+  const input = page.getByPlaceholder(placeholder);
+  const empty = page.getByText(emptyMessage, { exact: true });
+
+  await expect(empty).toBeVisible();
+  await input.fill(homework);
+  await page.getByRole('button', { name: '추가', exact: true }).click();
+
+  await expect(page.getByRole('listitem').first()).toHaveText(homework);
+  await expect(input).toBeVisible();
+  await expect(input).toHaveValue('');
+  await expect(empty).toBeHidden();
+});</pre><pre class="zh blk">test('TC-02 <span class="keep-ko">할 일 추가</span>', async ({ page }) =&gt; {
+  const input = page.getByPlaceholder(placeholder);
+  const empty = page.getByText(emptyMessage, { exact: true });
+
+  await expect(empty).toBeVisible();
+  await input.fill(homework);
+  await page.getByRole('button', { name: '<span class="keep-ko">추가</span>', exact: true }).click();
+
+  await expect(page.getByRole('listitem').first()).toHaveText(homework);
+  await expect(input).toBeVisible();
+  await expect(input).toHaveValue('');
+  await expect(empty).toBeHidden();
+});</pre></div>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:45%"><span class="ko">코드</span><span class="zh">代码</span></th><th style="width:55%"><span class="ko">TC의 칸</span><span class="zh">TC 的栏</span></th></tr></thead><tbody><tr><td><span class="ko"><code>beforeEach</code>의 <code>goto</code> · <code>expect(empty).toBeVisible()</code></span><span class="zh"><code>beforeEach</code> 里的 <code>goto</code> · <code>expect(empty).toBeVisible()</code></span></td><td><span class="ko">시작 상태: 빈 목록을 열고 안내가 보이는지 본다</span><span class="zh">开始状态：打开空列表，看提示是否出现</span></td></tr><tr><td><span class="ko"><code>fill(homework)</code> · <code>click()</code></span><span class="zh"><code>fill(homework)</code> · <code>click()</code></span></td><td><span class="ko">행동: 「수학 숙제」를 쓰고 「추가」를 누른다</span><span class="zh">操作：写“<b class="keep-ko">수학 숙제</b>”再点“<b class="keep-ko">추가</b>”</span></td></tr><tr><td><span class="ko"><code>toHaveText(homework)</code> · <code>toBeHidden()</code></span><span class="zh"><code>toHaveText(homework)</code> · <code>toBeHidden()</code></span></td><td><span class="ko">예상 결과: 목록 맨 위에 「수학 숙제」, 안내는 사라진다</span><span class="zh">预期结果：列表最上面是“<b class="keep-ko">수학 숙제</b>”，提示消失</span></td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="s3b">
+<div class="kick"><span class="ko">3. 방법 1 · 코드로 테스트</span><span class="zh">3. 方法 1 · 用代码测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">한 번 적어 두면 매번 똑같이, 빠르게 확인한다</span><span class="zh">写好一次，每次都一样、很快地确认</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">테스트를 실행하면 브라우저 창이 저절로 열리고, 아무도 마우스를 잡지 않았는데 1초에 한 동작씩 칸에 글자가 써지고 버튼이 눌립니다. 끝나면 터미널에 TC마다 결과가 나옵니다. ✓는 통과, ✘는 실패입니다. 실패하면 코드의 어느 줄에서 무엇을 기대했고 실제로 무엇이 보였는지까지 알려 줍니다.</span><span class="zh">运行测试后，浏览器窗口会自己打开，没有人握鼠标，却一秒一个动作地在输入框里写上字、点下按钮。结束后终端里会显示每个 TC 的结果。✓ 是通过，✘ 是失败。失败时还会告诉你是代码哪一行、本来期待什么、实际看到了什么。</span></p>
+<div class="code"><div class="chd"><span class="fn"><span class="ko">터미널 · 실행 결과</span><span class="zh">终端 · 运行结果</span></span></div><pre class="ko blk">  ✓  1 TC-01 빈 목록으로 시작
+  ✓  2 TC-02 할 일 추가
+  ✓  3 TC-03 새로고침 후 목록 유지
+  ✓  4 TC-04 빈 입력 제출
+  ✓  5 TC-05 빈 입력 안내 후 다시 추가
+
+  5 passed (15.6s)</pre><pre class="zh blk">  ✓  1 TC-01 <span class="keep-ko">빈 목록으로 시작</span>
+  ✓  2 TC-02 <span class="keep-ko">할 일 추가</span>
+  ✓  3 TC-03 <span class="keep-ko">새로고침 후 목록 유지</span>
+  ✓  4 TC-04 <span class="keep-ko">빈 입력 제출</span>
+  ✓  5 TC-05 <span class="keep-ko">빈 입력 안내 후 다시 추가</span>
+
+  5 passed (15.6s)</pre></div>
+<div class="row"><div class="pane"><div class="pt"><span class="ko">좋은 점</span><span class="zh">好处</span></div><ul class="blist"><li><span class="ko">한 번 적어 두면 기능을 고칠 때마다 다시 확인한다. 천천히 보여 줄 필요가 없으면 몇 초 만에 끝난다.</span><span class="zh">写好一次，每次改功能时都能重新确认。不需要放慢给人看的话，几秒钟就跑完。</span></li><li><span class="ko">매번 똑같이 하므로 「어제는 됐는데」가 없다.</span><span class="zh">每次都做得一模一样，不会有“昨天还好好的”。</span></li></ul></div><div class="pane accent"><div class="pt"><span class="ko">아쉬운 점</span><span class="zh">不足</span></div><ul class="blist"><li><span class="ko">코드에 적은 것만 확인한다. 글자가 잘리거나 버튼이 헷갈려도 모른다.</span><span class="zh">只确认代码里写的。字被截断、按钮让人困惑，它都不知道。</span></li><li><span class="ko">버튼 이름이 바뀌면 테스트 코드도 고쳐야 한다.</span><span class="zh">按钮名字一变，测试代码也得改。</span></li></ul></div></div>
+</section>
+
+<section class="page" id="s3d">
+<div class="kick"><span class="ko">3. 방법 1 · 코드로 테스트</span><span class="zh">3. 方法 1 · 用代码测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">결과는 HTML 보고서로도 남는다</span><span class="zh">结果也会留在 HTML 报告里</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">터미널에 나온 결과는 창을 닫거나 다음 명령을 치면 금방 밀려 올라갑니다. 그래서 요청 2에 「HTML 보고서도 만들어 줘」를 넣었습니다. 테스트가 끝나면 프로젝트 안에 <code>playwright-report</code> 폴더가 생기고, 그 안의 <code>index.html</code>이 보고서입니다. 브라우저로 여는 웹 페이지라서 나중에 다시 보거나 다른 사람에게 보여 주기 좋습니다.</span><span class="zh">终端里的结果，关掉窗口或敲下一个命令就很快被顶上去了。所以请求 2 里加了“也生成 HTML 报告”。测试结束后，项目里会多出 <code>playwright-report</code> 文件夹，里面的 <code>index.html</code> 就是报告。它是用浏览器打开的网页，方便以后再看，或给别人看。</span></p>
+<p><span class="ko">보고서는 저절로 열리지 않게 했습니다. 열 때는 터미널에 아래 명령을 칩니다. 브라우저에 보고서가 뜨고, 다 보면 터미널에서 <code>Ctrl+C</code>로 닫습니다.</span><span class="zh">报告设成不会自动打开。要打开时，在终端里敲下面的命令。浏览器里会出现报告，看完后在终端里按 <code>Ctrl+C</code> 关掉。</span></p>
+<div class="code"><div class="chd"><span class="fn"><span class="ko">터미널 · 보고서 열기</span><span class="zh">终端 · 打开报告</span></span><button class="cp" onclick="copyCode(this)"><span class="ko">복사</span><span class="zh">复制</span></button></div><pre class="ko blk">npx playwright show-report</pre><pre class="zh blk">npx playwright show-report</pre></div>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:58%"><span class="ko">보고서에서 보는 것</span><span class="zh">报告里看什么</span></th><th style="width:42%"><span class="ko">어디서</span><span class="zh">在哪里</span></th></tr></thead><tbody><tr><td><span class="ko">TC마다 통과 · 실패와 걸린 시간</span><span class="zh">每个 TC 的通过 · 失败和用时</span></td><td><span class="ko">첫 화면 목록</span><span class="zh">首页列表</span></td></tr><tr><td><span class="ko">한 TC 안의 단계(쓰기 · 누르기 · 확인)마다 걸린 시간</span><span class="zh">一个 TC 里每一步（写 · 点 · 确认）的用时</span></td><td><span class="ko">목록에서 TC 하나를 누른 화면</span><span class="zh">在列表里点一个 TC 后的画面</span></td></tr><tr><td><span class="ko">실패하면 어느 줄에서 무엇을 기대했고 무엇이 보였는지</span><span class="zh">失败时是哪一行、本来期待什么、实际看到了什么</span></td><td><span class="ko">실패한 TC를 누른 화면</span><span class="zh">点失败的 TC 后的画面</span></td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="s4a">
+<div class="kick"><span class="ko">4. 방법 2 · AI에게 맡기는 테스트</span><span class="zh">4. 方法 2 · 交给 AI 的测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">사람이 아니라 AI가 쓰는 브라우저가 나오고 있다</span><span class="zh">出现了不是给人、而是给 AI 用的浏览器</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">지금까지 브라우저는 사람이 화면을 보고 마우스로 누르는 프로그램이었습니다. 요즘은 <b>AI가 웹 페이지를 읽고, 칸에 쓰고, 버튼을 누르도록 만든 브라우저</b>가 여럿 나오고 있습니다. 사람이 하던 「보고 누르기」를 AI에게 맡기는 것입니다. 이번 시연에서는 그 가운데 ego lite로 테스트를 시켜 봅니다.</span><span class="zh">到现在为止，浏览器一直是人看着画面、用鼠标点的程序。现在出现了好几款<b>让 AI 读网页、在输入框里写、点按钮的浏览器</b>。也就是把人做的“看和点”交给 AI。这次演示用其中的 ego lite 让它做测试。</span></p>
+<!-- [기존 자산] 12-02-ai-browsers
+     각 공식 사이트의 아이콘을 받아 이름과 나란히 놓았다(2026-12-01). 생성 그림이 아니다.
+     · Dia: https://www.diabrowser.com/apple-touch-icon.png
+     · Aside: https://aside.com/icon.png
+     · ego lite: https://lite.ego.app/apple-touch-icon.png
+     이름 글자는 Helvetica. 브라우저를 소개하는 용도로만 쓴다.
+-->
+<figure class="fig"><img class="figimg" src="../../assets/img/12-02-ai-browsers.png" alt="AI가 쓰는 브라우저 세 가지의 아이콘과 이름: Dia, Aside, ego lite" data-id="12-02-ai-browsers" data-spec="가로 8:3 · 기존 자산(각 공식 사이트 아이콘) · 아이콘과 이름만" onerror="window.imgPlaceholder&amp;&amp;imgPlaceholder(this)"><figcaption><span class="ko">그림 12-2. AI가 쓰는 브라우저들. 아이콘은 각 공식 사이트의 것이다(2026-12-01).</span><span class="zh">图 12-2. 给 AI 用的浏览器。图标取自各自的官方网站（2026-12-01）。</span></figcaption></figure>
+</section>
+
+<section class="page" id="s4">
+<div class="kick"><span class="ko">4. 방법 2 · AI에게 맡기는 테스트</span><span class="zh">4. 方法 2 · 交给 AI 的测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">AI에게 브라우저를 조작할 권한을 주고 말로 시킨다</span><span class="zh">把操作浏览器的权限交给 AI，用话来吩咐</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">앞 쪽의 AI 브라우저를 쓰면, 테스트 코드 없이 <b>AI에게 브라우저를 직접 조작하게</b> 할 수 있습니다. 시연에서는 <b>ego browser</b>를 씁니다. 이 앱을 설치하면 Codex가 브라우저를 열고, 화면을 읽고, 칸에 쓰고, 버튼을 누를 수 있습니다. 코드 대신 말로 시킵니다. 같은 시연 프로젝트, 같은 TC를 Codex에 아래처럼 요청합니다.</span><span class="zh">用前一页的 AI 浏览器，不写测试代码也能<b>让 AI 直接操作浏览器</b>。演示里用 <b>ego browser</b>。装上这个应用后，Codex 就能打开浏览器、读画面、在输入框里写、点按钮。不用代码，而是用话来吩咐。用同一个演示项目、同一组 TC，像下面这样请求 Codex。</span></p>
+<div class="code"><div class="chd"><span class="fn"><span class="ko">요청 3 · ego browser로 테스트하기(Codex에서 /ego를 쳐서 「Ego Browser」를 고른 뒤)</span><span class="zh">请求 3 · 用 ego browser 测试（在 Codex 里输入 /ego 选“Ego Browser”之后）</span></span><button class="cp" onclick="copyCode(this)"><span class="ko">복사</span><span class="zh">复制</span></button></div><pre class="ko blk">ego-browser로 http://localhost:3000/?reset=1 을 열어 줘.
+docs/test_cases.md의 TC를 TC-01부터 차례로, 처음 쓰는 사람처럼 화면을 보고 직접 해 봐.
+TC마다 「통과 / 실패」와 화면에서 실제로 본 것을 표로 알려 줘.
+TC에 없더라도 처음 쓰는 사람이 헷갈릴 만한 곳이 보이면 따로 적어 줘.
+코드와 문서는 고치지 마.</pre><pre class="zh blk">请用 ego-browser 打开 http://localhost:3000/?reset=1 。
+把 docs/test_cases.md 里的 TC 从 TC-01 开始依次，像第一次用的人一样看着画面亲手做一遍。
+每个 TC 用表格告诉我“通过 / 失败”和在画面上实际看到的东西。
+就算 TC 里没有，只要看到第一次用的人可能会搞不清的地方，也另外写下来。
+不要改代码和文档。</pre></div>
+<p><span class="ko">AI는 화면을 읽고 「추가」 버튼을 스스로 찾아 누른 뒤, 목록에 무엇이 생겼는지 보고 판단합니다. 테스트 코드 없이 TC 문서만 보고 하므로, 버튼 이름이 바뀌어도 요청은 그대로 써도 됩니다.</span><span class="zh">AI 会读画面，自己找到“<b class="keep-ko">추가</b>”（添加）按钮去点，再看列表里出现了什么来判断。它不靠测试代码，只看 TC 文档来做，所以按钮名字变了，请求也可以照旧用。</span></p>
+<div class="note warn"><div class="nt"><span class="ko">이 방법은 여러분 PC에서는 하지 않습니다</span><span class="zh">这个方法不在大家的电脑上做</span></div><p><span class="ko">ego browser는 따로 설치하는 앱이고, ego 안내 문서는 Codex 권한을 「전체 권한」으로 두라고 합니다(2026-11-30 확인). 이 수업에서는 Codex 권한을 「승인 요청」으로만 쓰기 때문에, 이 방법은 시연으로만 봅니다.</span><span class="zh">ego browser 是要另外安装的应用，而且 ego 的说明文档要求把 Codex 的权限设成“<b class="keep-ko">전체 권한</b>”（完全权限）（2026-11-30 确认）。这门课只用“<b class="keep-ko">승인 요청</b>”（请求批准）这个 Codex 权限，所以这个方法只看演示。</span></p></div>
+</section>
+
+<section class="page" id="s4b">
+<div class="kick"><span class="ko">4. 방법 2 · AI에게 맡기는 테스트</span><span class="zh">4. 方法 2 · 交给 AI 的测试</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">두 방법은 서로 잘하는 것이 다르다</span><span class="zh">两种方法各有擅长</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">AI는 TC에 적힌 것만 보지 않고 화면 전체를 봅니다. 그래서 요청문에 적은 대로 「처음 쓰는 사람이 헷갈릴 만한 곳」을 물으면, TC에 없던 문제도 알려 줄 수 있습니다. 대신 매번 조금 다르게 할 수 있고, 할 때마다 시간과 AI 사용료가 듭니다. 그리고 AI가 「통과」라고 해도 그것이 맞는지는 사람이 화면에서 다시 봅니다.</span><span class="zh">AI 不只看 TC 里写的，而是看整个画面。所以像请求里写的那样问它“第一次用的人可能会搞不清的地方”，TC 里没有的问题它也能告诉你。不过它每次做得可能有点不一样，而且每次都要花时间和 AI 使用费。还有，AI 说“通过”，对不对也要由人在画面上再看一遍。</span></p>
+<div class="tablewrap"><table class="kv"><thead><tr><th style="width:20%"><span class="ko"></span><span class="zh"></span></th><th style="width:40%"><span class="ko">방법 1 · 코드(Playwright)</span><span class="zh">方法 1 · 代码（Playwright）</span></th><th style="width:40%"><span class="ko">방법 2 · AI(ego browser)</span><span class="zh">方法 2 · AI（ego browser）</span></th></tr></thead><tbody><tr><td><span class="ko">시키는 법</span><span class="zh">怎么吩咐</span></td><td><span class="ko">테스트 코드</span><span class="zh">测试代码</span></td><td><span class="ko">말(요청)</span><span class="zh">话（请求）</span></td></tr><tr><td><span class="ko">확인하는 것</span><span class="zh">确认的东西</span></td><td><span class="ko">코드에 적은 것만</span><span class="zh">只有代码里写的</span></td><td><span class="ko">화면 전체를 보고 판단</span><span class="zh">看整个画面来判断</span></td></tr><tr><td><span class="ko">되풀이</span><span class="zh">重复</span></td><td><span class="ko">매번 똑같이 · 몇 초</span><span class="zh">每次一样 · 几秒</span></td><td><span class="ko">매번 조금 다를 수 있음 · 몇 분</span><span class="zh">每次可能有点不一样 · 几分钟</span></td></tr><tr><td><span class="ko">화면이 바뀌면</span><span class="zh">画面变了</span></td><td><span class="ko">테스트 코드도 고친다</span><span class="zh">测试代码也要改</span></td><td><span class="ko">요청은 그대로</span><span class="zh">请求照旧</span></td></tr><tr><td><span class="ko">드는 것</span><span class="zh">花费</span></td><td><span class="ko">처음 한 번 코드를 만드는 시간</span><span class="zh">第一次做代码的时间</span></td><td><span class="ko">할 때마다 시간과 AI 사용료</span><span class="zh">每次都花时间和 AI 使用费</span></td></tr></tbody></table></div>
+<p><span class="ko">그래서 둘은 함께 쓰면 좋습니다. 매번 꼭 되어야 하는 핵심 흐름은 코드로 적어 두고 고칠 때마다 돌리고, 처음 쓰는 사람처럼 둘러보며 어색한 곳을 찾는 일은 AI에게 맡깁니다.</span><span class="zh">所以两者一起用比较好。每次都必须能用的核心流程写成代码，每次修改时都跑一遍；像第一次用的人那样到处看看、找别扭地方的事，交给 AI。</span></p>
+</section>
+
+<section class="page" id="s5">
+<div class="kick"><span class="ko">5. 정리</span><span class="zh">5. 整理</span><b>12-1</b></div>
+<h2 class="title"><span class="ko">무엇을 확인할지는 사람이 먼저 정한다</span><span class="zh">要确认什么，由人先定好</span> <span class="badge core"><span class="ko">핵심</span><span class="zh">核心</span></span></h2>
+<p class="lead"><span class="ko">이번 차시에는 시연 프로젝트로 테스트의 흐름을 처음부터 끝까지 보았습니다. 사용자 흐름에서 TC를 만들고, 그 TC를 코드(Playwright)로 실행하고, 같은 TC를 AI(ego browser)에게 맡겼습니다. 방법은 달라도 출발점은 늘 같았습니다. <b>무엇이 보여야 하는지 사람이 먼저 적어 둔 TC</b>입니다.</span><span class="zh">这一课时用演示项目从头到尾看了测试的流程。从用户流程做出 TC，用代码（Playwright）运行这些 TC，再把同样的 TC 交给 AI（ego browser）。方法不同，出发点却总是一样，就是<b>由人先写好应该看到什么的 TC</b>。</span></p>
+<p><span class="ko">12-2에서는 이 가운데 요청 1과 요청 2를 내 프로젝트에 보냅니다. 요청문은 거의 그대로이고, 읽을 파일과 결과를 둘 파일 이름만 내 프로젝트에 맞게 바뀝니다. 그래서 지금 본 TC 표와 실행 화면이 곧 내 화면에서 보게 될 모습입니다.</span><span class="zh">在 12-2 里，把其中的请求 1 和请求 2 发给自己的项目。请求几乎不变，只有要读的文件和放结果的文件名字换成适合自己项目的。所以刚才看到的 TC 表和运行画面，就是马上会在自己画面上看到的样子。</span></p>
+<div class="recap"><div class="rt"><span class="ko">이번 차시에서 남길 것</span><span class="zh">本课时要记住的</span></div><ul class="blist"><li><span class="ko">테스트는 예상 결과를 <b>먼저</b> 적고, 실제로 해 본 결과와 비교하는 일이다.</span><span class="zh">测试就是<b>先</b>写下预期结果，再和实际做出的结果比较。</span></li><li><span class="ko">시나리오는 사용자의 이야기, TC는 그 안에서 확인할 한 줄(시작 상태 · 행동 · 예상 결과)이다.</span><span class="zh">场景是用户的故事，TC 是其中要确认的一行（开始状态 · 操作 · 预期结果）。</span></li><li><span class="ko">테스트 방법은 손에서 코드(Playwright)로, 코드에서 AI(ego browser)로 바뀌어 왔다. 어느 방법이든 무엇을 확인할지는 사람이 정한다.</span><span class="zh">测试方法从手到代码（Playwright），又从代码到 AI（ego browser）。不管哪种方法，要确认什么都由人来定。</span></li></ul></div>
+<div class="bridge"><div class="bt"><span class="ko">다음 차시로</span><span class="zh">进入下一课时</span></div><p><span class="ko">12-2에서는 내 프로젝트의 사용자 흐름으로 TC를 만들고, Playwright로 직접 테스트합니다.</span><span class="zh">在 12-2 里，用自己项目的用户流程做 TC，再用 Playwright 亲手测试。</span></p><a class="next" href="12-2.html"><span class="ko">12-2. 내 서비스 테스트하기 →</span><span class="zh">12-2. 测试自己的服务 →</span></a></div>
+<div class="lessonnav"><a href="../../11/textbook/11.html"><span class="d"><span class="ko">← 이전</span><span class="zh">← 上一课时</span></span><span class="t"><span class="ko">11. 서비스 개발하기</span><span class="zh">11. 开发服务</span></span></a><a href="../../index.html"><span class="d"><span class="ko">목차</span><span class="zh">目录</span></span><span class="t"><span class="ko">전체 목차로</span><span class="zh">回到总目录</span></span></a><a href="12-2.html"><span class="d"><span class="ko">다음 →</span><span class="zh">下一课时 →</span></span><span class="t"><span class="ko">12-2. 내 서비스 테스트하기</span><span class="zh">12-2. 测试自己的服务</span></span></a></div>
+</section>
+
+</main>
+
+<div id="pager">
+  <button id="pprev" aria-label="이전 쪽">‹</button>
+  <button id="pnext" aria-label="다음 쪽">›</button>
+</div>
+<button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
+
+<script src="../../assets/textbook.js"></script>
+</body>
+</html>
